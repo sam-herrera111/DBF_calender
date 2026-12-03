@@ -446,7 +446,7 @@
       <img class="hero-thumb" src="Summer_plane.JPG" alt="Team summer plane in flight">
     </div>
     <div class="meta">
-      <div><span>PERIOD</span><b>SEP – DEC 2026</b></div>
+      <div><span>PERIOD</span><b>SEP 2026 – JAN 2027</b></div>
       <div><span>REV.</span><b></b></div>
     </div>
   </div>
@@ -584,7 +584,7 @@ const EVENTS = [
 
   // ---- December ----
   { date:"2026-12-06", cat:"everyone",      title:"DBF M2 Plane Test Flight (Potentially M3 too with Lighter Sensor)" },
-  { date:"2026-12-13", cat:"everyone",      title:"DBF M3 Test Flight" },
+  
   { date:"2026-12-13", cat:"everyone",      title:"SAE Test Flight (Potentially pushed to January)" },
   { date:"2026-12-17", endDate:"2026-12-31", cat:"everyone",      title:"Winter Break" },
   { date:"2026-12-21", cat:"everyone",      title:"Start SAE Design Report" },
@@ -610,6 +610,7 @@ const MONTHS = [
   { year:2026, month:9, name:"October",   emoji:"🎃", banner:"october banner.jpg",   imgPos:"center", labelPos:"top" },
   { year:2026, month:10, name:"November", emoji:"🍂", banner:"november banner.jpg",  imgPos:"top",    labelPos:"bottom" },
   { year:2026, month:11, name:"December", emoji:"❄️", banner:"december banner.jpg",  imgPos:"center", labelPos:"top" },
+  { year:2027, month:0, name:"January", emoji:"🎉" }, // no banner image yet — renders without one
 ];
 
 const WEEKDAY_LABELS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
@@ -773,7 +774,7 @@ function buildMonth(m, idx){
 function buildTabs(){
   const el = document.getElementById("tabs");
   el.innerHTML = MONTHS.map((m,i)=>
-    `<div class="tab${i===currentIdx? " active":""}" data-idx="${i}">${m.emoji} ${m.name.toUpperCase()} 2026</div>`
+    `<div class="tab${i===currentIdx? " active":""}" data-idx="${i}">${m.emoji} ${m.name.toUpperCase()} ${m.year}</div>`
   ).join("");
 
   el.querySelectorAll(".tab").forEach(tab=>{
